@@ -2,12 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { contact, services, studioMeta } from '../data/studio';
-
-const hasDirectContact = Boolean(contact.whatsappNumber || contact.email);
-const whatsappHref = contact.whatsappNumber
-  ? `https://wa.me/${contact.whatsappNumber.replace(/[^\d]/g, '')}`
-  : undefined;
+import BookingForm from '../components/BookingForm.astro';
+import MessagePreview from '../components/MessagePreview.astro';
+import { studioMeta } from '../data/studio';
 ---
 
 <BaseLayout
@@ -29,55 +26,11 @@ const whatsappHref = contact.whatsappNumber
 
       <div class="book-grid">
         <div class="book-form-slot">
-          <div class="field-group">
-            <label for="booking-service" class="field-label">
-              Service <span class="required-mark">(required)</span>
-            </label>
-            <select id="booking-service" name="service" class="field-control">
-              <option value="choose">Help me choose</option>
-              {
-                services.map((service) => (
-                  <option value={service.bookingValue}>{service.title}</option>
-                ))
-              }
-            </select>
-            <p class="field-hint">
-              Preselected from your link when provided; you can change this anytime.
-            </p>
-          </div>
-
-          <div class="contact-box">
-            {
-              hasDirectContact ? (
-                <div class="contact-actions">
-                  {whatsappHref && (
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-primary"
-                    >
-                      Open WhatsApp
-                    </a>
-                  )}
-                  {contact.email && (
-                    <a href={`mailto:${contact.email}`} class="btn-secondary">
-                      Email {contact.email}
-                    </a>
-                  )}
-                </div>
-              ) : (
-                <p class="muted-note">
-                  Direct WhatsApp and email routes are not yet configured in this development
-                  preview. Full form validation and plain-text brief preview are added in Steps
-                  3.2–3.4.
-                </p>
-              )
-            }
-          </div>
+          <BookingForm />
         </div>
 
-        <aside class="book-info-slot" aria-label="Booking expectations">
+        <aside class="book-info-slot" aria-label="Message preview and next steps">
+          <MessagePreview />
           <h2 class="info-heading">What happens next</h2>
           <ol class="info-list">
             <li>Choose your service, style and short product brief.</li>
@@ -97,8 +50,18 @@ const whatsappHref = contact.whatsappNumber
 </BaseLayout>
 
 <script>
-  import { initBookingPreselection } from '../scripts/booking';
+  import {
+    initBookingPreselection,
+    initBookingValidation,
+    initCopyAndEmailFallback,
+    initMessagePreview,
+    initWhatsAppHandoff,
+  } from '../scripts/booking';
   initBookingPreselection();
+  initBookingValidation();
+  initMessagePreview();
+  initWhatsAppHandoff();
+  initCopyAndEmailFallback();
 </script>
 
 <style>

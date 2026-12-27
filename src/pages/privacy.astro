@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { contact, privacyInfo, studioMeta } from '../data/studio';
+
+const hasWhatsapp = Boolean(contact.whatsappNumber?.trim());
+const hasEmail = Boolean(contact.email?.trim());
 ---
 
 <BaseLayout
@@ -10,28 +14,60 @@ import { contact, privacyInfo, studioMeta } from '../data/studio';
 >
   <Header slot="header" />
 
-  <section class="page-section surface-ivory">
+  <section class="page-section surface-ivory" aria-labelledby="privacy-heading">
     <div class="container narrow">
       <p class="eyebrow">Privacy</p>
-      <h1>{privacyInfo.heading}</h1>
+      <h1 id="privacy-heading">{privacyInfo.heading}</h1>
       <p class="lead">{privacyInfo.intro}</p>
 
-      <h2>What leaves this website</h2>
+      <h2>Local-only enquiry preparation</h2>
       <p>
-        Nothing is sent automatically. When you choose to open WhatsApp or send an email, only the
-        message you review and choose to send leaves your device.
+        On the <a href="/book/" class="inline-link">Start a project</a> page, your product name,
+        brief, contact name, product link and deadline stay strictly in active browser memory while
+        the tab is open. We do not write personal details into website URLs, analytics events,
+        cookies, <code>localStorage</code>, <code>sessionStorage</code> or any backend database.
+        Reloading or closing the tab clears the draft.
+      </p>
+
+      <h2>What leaves this page and when</h2>
+      <p>
+        Nothing is transmitted automatically. Information leaves your browser only when you
+        explicitly click <strong>Continue to WhatsApp</strong> (which opens WhatsApp with the
+        plain-text message you reviewed, for you to send manually) or when you copy your brief and
+        send it using your own email app.
       </p>
 
       <h2>Configured contact channels</h2>
       <ul>
-        {contact.whatsappNumber && <li>WhatsApp business chat (opened only on your click)</li>}
-        {contact.email && <li>Email: {contact.email}</li>}
         {
-          !contact.whatsappNumber && !contact.email && (
-            <li>Direct studio contact channels are not yet configured in this preview build.</li>
+          hasWhatsapp && (
+            <li>
+              WhatsApp business chat (receives your prepared text only after you click Continue to
+              WhatsApp and press Send in WhatsApp).
+            </li>
+          )
+        }
+        {hasEmail && <li>Business email: {contact.email}</li>}
+        {
+          !hasWhatsapp && !hasEmail && (
+            <li>
+              Direct WhatsApp and email channels are not yet configured in this preview build; only
+              local brief copying is active.
+            </li>
           )
         }
       </ul>
+
+      <h2>How to contact {studioMeta.name}</h2>
+      <p>
+        {
+          hasEmail
+            ? `For privacy or enquiry questions, email ${contact.email}.`
+            : hasWhatsapp
+              ? 'For privacy or enquiry questions, reach us through our configured WhatsApp business chat.'
+              : 'Verified company contact details will be published here before launch.'
+        }
+      </p>
 
       <div class="route-links">
         <a href="/" class="text-link">← Back to home</a>
@@ -39,6 +75,8 @@ import { contact, privacyInfo, studioMeta } from '../data/studio';
       </div>
     </div>
   </section>
+
+  <Footer slot="footer" />
 </BaseLayout>
 
 <style>
@@ -80,13 +118,19 @@ import { contact, privacyInfo, studioMeta } from '../data/studio';
 
   ul {
     padding-left: var(--space-5);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-5);
+  }
+
+  .inline-link {
+    color: var(--color-text-on-ivory);
+    font-weight: 600;
   }
 
   .route-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-5);
+    margin-top: var(--space-6);
   }
 
   .text-link {

@@ -1,10 +1,10 @@
 # Project State & Model Handoff
 
-- **Last updated:** 2026-12-27 · Step 3.1 (Gemini Hydrogen)
-- **Current development phase:** Phase 3 · Booking Flow & Final Privacy Page
-- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`
-- **Pending steps:** `3.2.1`–`5.5` (17 remaining)
-- **Next authorised task:** Awaiting user permission for Step `3.2.1` (Build `BookingForm.astro` structure & styling)
+- **Last updated:** 2026-12-27 · Step 3.5.2 / Phase 3 Complete (Gemini Hydrogen)
+- **Current development phase:** Phase 3 Complete · Ready for Phase 4 (`4.1.1`)
+- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`–`3.5.2`
+- **Pending steps:** `4.1.1`–`5.5` (10 remaining)
+- **Next authorised task:** Awaiting user permission for Step `4.1.1` (Create asset-license manifest & optimize cleared local media)
 
 ## Modified / Created Files
 - `package.json`, `package-lock.json`
@@ -29,8 +29,11 @@
 - `src/components/Footer.astro`
 - `src/pages/index.astro` (Phase 2 full homepage assembly)
 - `src/components/Header.astro` (enabled `/#services`, `/#process`, `/#faq` by default)
-- `src/pages/book.astro` (upgraded with service preselection + `Footer`)
-- `src/scripts/booking.ts` (`parseServiceParam`, `initBookingPreselection`)
+- `src/pages/book.astro` (upgraded with service preselection + `BookingForm` + `Footer`)
+- `src/components/BookingForm.astro`
+- `src/components/MessagePreview.astro`
+- `src/scripts/booking.ts` (`parseServiceParam`, `validateBookingInput`, `formatBookingMessage`, `initMessagePreview`, `buildWhatsAppUrl`, `initWhatsAppHandoff`, `copyBriefText`, `initCopyAndEmailFallback`)
+- `src/pages/privacy.astro` (finalized privacy copy + `Footer`)
 - `.gitignore` (repo initialized on `main`)
 - `PROJECT_STATE.md`
 
@@ -67,6 +70,13 @@
 - `src/pages/index.astro` (`2.6.1`): `npx astro check` (`18 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 481 ms`) exited `0`.
 - Cross-page link & anchor check (`2.6.2` on `astro preview --port 4325`): `/`, `/book/`, `/privacy/`, `/404.html`, `/book/?service=ad|review|unboxing` all returned `HTTP 200`; all rendered anchors (`#main-content`, `/#services`, `/#process`, `/#faq`) matched live DOM `id`s on `/`; `/#work` & unconfigured contact links cleanly omitted.
 - `/book/` & `booking.ts` (`3.1`): `npx astro check` (`19 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 487 ms`) exited `0`; `parseServiceParam` verified (`"" => choose`, `ad => ad`, `review => review`, `unboxing => unboxing`, `choose => choose`, `invalid => choose`).
+- `src/components/BookingForm.astro` (`3.2.1`): `npx astro check` (`20 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 491 ms`) exited `0`; zero `GET`/URL submission and `<noscript>` fallback included.
+- Inline validation (`3.2.2`): `npx astro check` (`20 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 499 ms`) exited `0`; `validateBookingInput` unit check verified whitespace, `https://`, and past-deadline checks.
+- Message preview (`3.3`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 502 ms`) exited `0`; `formatBookingMessage` unit check omitted empty optional fields; `isManuallyEdited` guard + "Apply form changes" implemented.
+- WhatsApp handoff (`3.4.1`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 520 ms`) exited `0`; `buildWhatsAppUrl` round-trip verified `& ? = # %`, Unicode, emojis, `\n`, and `undefined` config.
+- Copy & Email fallback (`3.4.2`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 512 ms`) exited `0`; `copyBriefText` verified `'copied'` and `'manual'` (`focus`/`select`/`setSelectionRange`).
+- Finalize `/privacy/` (`3.5.1`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 530 ms`) exited `0`.
+- Booking QA (`3.5.2`): Node edge-case suite passed cases `1–10`, `12`, `14–16`; `astro preview --port 4326` returned `HTTP 200` for `/book/`, `/book/?service=ad|review|unboxing|choose|invalid`, and `/privacy/`; `dist/book/index.html` confirmed `HAS_MAILTO=False`, `HAS_WAME=False`, `HAS_COPY=True`, `HAS_SYNC_NOTICE=True`. Live browser DOM interaction QA deferred to `5.3`.
 
 ## Outstanding Issues & Known Limitations
 - Studio identity, domain, WhatsApp, email, social links, and cleared media are not yet supplied (development fallbacks will be used).

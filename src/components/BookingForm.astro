@@ -1,0 +1,306 @@
+---
+import { contact, productionStyles, services } from '../data/studio';
+
+const whatsappHref = contact.whatsappNumber
+  ? `https://wa.me/${contact.whatsappNumber.replace(/[^\d]/g, '')}`
+  : undefined;
+const emailHref = contact.email ? `mailto:${contact.email}` : undefined;
+---
+
+<form id="booking-form" class="booking-form" novalidate>
+  <div class="field-group">
+    <label for="booking-service" class="field-label">
+      Service <span class="required-mark">(required)</span>
+    </label>
+    <select id="booking-service" name="service" class="field-control" required>
+      <option value="choose">Help me choose</option>
+      {
+        services.map((service) => (
+          <option value={service.bookingValue}>{service.title}</option>
+        ))
+      }
+    </select>
+    <p class="field-error" id="error-service" aria-live="polite"></p>
+  </div>
+
+  <div class="field-group">
+    <label for="booking-product" class="field-label">
+      Product or brand <span class="required-mark">(required)</span>
+    </label>
+    <input
+      id="booking-product"
+      name="product"
+      type="text"
+      class="field-control"
+      placeholder="e.g. Matte ceramic travel mug"
+      required
+    />
+    <p class="field-error" id="error-product" aria-live="polite"></p>
+  </div>
+
+  <fieldset class="field-group field-fieldset">
+    <legend class="field-label">
+      Production style <span class="required-mark">(required)</span>
+    </legend>
+    <div class="radio-row">
+      {
+        productionStyles.map((style) => (
+          <label class="radio-option">
+            <input type="radio" name="style" value={style.id} />
+            <span>{style.title}</span>
+          </label>
+        ))
+      }
+      <label class="radio-option">
+        <input type="radio" name="style" value="undecided" checked />
+        <span>Undecided</span>
+      </label>
+    </div>
+    <p class="field-error" id="error-style" aria-live="polite"></p>
+  </fieldset>
+
+  <div class="field-group">
+    <label class="checkbox-option">
+      <input id="booking-ai" name="aiAssistance" type="checkbox" />
+      <span>Interested in optional AI-assisted visuals or voice</span>
+    </label>
+  </div>
+
+  <div class="field-group">
+    <label for="booking-brief" class="field-label">
+      Short brief <span class="required-mark">(required)</span>
+    </label>
+    <textarea
+      id="booking-brief"
+      name="brief"
+      rows="4"
+      class="field-control field-textarea"
+      placeholder="What should the video show, and where will it appear?"
+      required
+    ></textarea>
+    <p class="field-error" id="error-brief" aria-live="polite"></p>
+  </div>
+
+  <div class="optional-grid">
+    <div class="field-group">
+      <label for="booking-name" class="field-label">Your name (optional)</label>
+      <input
+        id="booking-name"
+        name="name"
+        type="text"
+        class="field-control"
+        autocomplete="name"
+      />
+      <p class="field-error" id="error-name" aria-live="polite"></p>
+    </div>
+
+    <div class="field-group">
+      <label for="booking-link" class="field-label">Product link (optional, HTTPS)</label>
+      <input
+        id="booking-link"
+        name="productLink"
+        type="url"
+        class="field-control"
+        placeholder="https://example.com/product"
+      />
+      <p class="field-error" id="error-link" aria-live="polite"></p>
+    </div>
+
+    <div class="field-group">
+      <label for="booking-budget" class="field-label">Budget range (optional)</label>
+      <select id="booking-budget" name="budget" class="field-control">
+        <option value="undecided">Undecided / discuss scope</option>
+        <option value="starter">Starter single-video scope</option>
+        <option value="multi">Multi-deliverable campaign</option>
+      </select>
+      <p class="field-error" id="error-budget" aria-live="polite"></p>
+    </div>
+
+    <div class="field-group">
+      <label for="booking-deadline" class="field-label">Target deadline (optional)</label>
+      <input id="booking-deadline" name="deadline" type="date" class="field-control" />
+      <p class="field-error" id="error-deadline" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" id="prepare-quote-btn" class="btn-primary">
+      Request a quote
+    </button>
+  </div>
+
+  <noscript>
+    <div class="noscript-fallback">
+      <p>
+        JavaScript is disabled, so automatic brief preview and clipboard copy are unavailable. Your
+        inputs are never submitted in the URL.
+      </p>
+      {
+        whatsappHref || emailHref ? (
+          <div class="noscript-links">
+            {whatsappHref && (
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Message on WhatsApp
+              </a>
+            )}
+            {emailHref && (
+              <a href={emailHref} class="btn-secondary">
+                Email {contact.email}
+              </a>
+            )}
+          </div>
+        ) : (
+          <p class="muted-note">
+            Direct WhatsApp and email routes are not yet configured in this development preview.
+          </p>
+        )
+      }
+    </div>
+  </noscript>
+</form>
+
+<style>
+  .booking-form {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  .field-fieldset {
+    border: 0;
+    padding: 0;
+  }
+
+  .field-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-1);
+  }
+
+  .required-mark {
+    font-weight: 400;
+    color: var(--color-accent-amber);
+    font-size: var(--text-xs);
+  }
+
+  .field-control {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    width: 100%;
+  }
+
+  .field-textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+  }
+
+  .radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-1);
+  }
+
+  .radio-option,
+  .checkbox-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-on-dark);
+    cursor: pointer;
+  }
+
+  .radio-option input,
+  .checkbox-option input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-accent-amber);
+  }
+
+  /* Reserved error slot height prevents layout shift */
+  .field-error {
+    min-height: 1.25rem;
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-error-on-dark);
+  }
+
+  .optional-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .form-actions {
+    margin-top: var(--space-2);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-amber-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-on-dark);
+    background-color: transparent;
+  }
+
+  .noscript-fallback {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border: 1px dashed var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+  }
+
+  .noscript-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .muted-note {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .optional-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
