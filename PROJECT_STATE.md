@@ -1,10 +1,10 @@
 # Project State & Model Handoff
 
-- **Last updated:** 2026-12-27 · Step 1.6 / Phase 1 Complete (Gemini Hydrogen)
-- **Current development phase:** Phase 1 Complete · Ready for Phase 2 (`2.1`)
-- **Completed steps:** `0.1`, `0.2`, `0.3`, `0.4`, `1.1`, `1.2.1`, `1.2.2`, `1.3`, `1.4.1`, `1.4.2`, `1.4.3`, `1.5.1`, `1.5.2`, `1.5.3`, `1.5.4`, `1.6`
-- **Pending steps:** `2.1`–`5.5` (27 remaining)
-- **Next authorised task:** Awaiting user permission for Step `2.1` (Build Studio Introduction & Why Work With Us)
+- **Last updated:** 2026-12-27 · Step 3.1 (Gemini Hydrogen)
+- **Current development phase:** Phase 3 · Booking Flow & Final Privacy Page
+- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`
+- **Pending steps:** `3.2.1`–`5.5` (17 remaining)
+- **Next authorised task:** Awaiting user permission for Step `3.2.1` (Build `BookingForm.astro` structure & styling)
 
 ## Modified / Created Files
 - `package.json`, `package-lock.json`
@@ -20,6 +20,17 @@
 - `src/pages/index.astro` (Phase 1 homepage proof)
 - `src/components/Hero.astro`
 - `src/components/SelectedWork.astro`
+- `src/components/StudioIntro.astro`
+- `src/components/Services.astro`
+- `src/components/ProductionStyles.astro`
+- `src/components/Process.astro`
+- `src/components/Faq.astro`
+- `src/components/ClosingCta.astro`
+- `src/components/Footer.astro`
+- `src/pages/index.astro` (Phase 2 full homepage assembly)
+- `src/components/Header.astro` (enabled `/#services`, `/#process`, `/#faq` by default)
+- `src/pages/book.astro` (upgraded with service preselection + `Footer`)
+- `src/scripts/booking.ts` (`parseServiceParam`, `initBookingPreselection`)
 - `.gitignore` (repo initialized on `main`)
 - `PROJECT_STATE.md`
 
@@ -46,6 +57,16 @@
 - Route foundations (`book.astro`, `privacy.astro`, `404.astro`): `npx astro check` (`9 files`, `0 errors`) & `npx tsc --noEmit` exited `0`; `astro dev` served `/book/` (`200`), `/privacy/` (`200`), and `/404/` (`404` custom recovery page).
 - `src/components/Hero.astro` (`1.5.1`–`1.5.3`): `npx astro check` (`10 files`, `0 errors`) and `npx tsc --noEmit` exited `0`; responsive breakpoints set (`1fr` frame strip `<30rem`, 2-col hero `≥64rem`). Browser viewport check pending `1.6` assembly.
 - `src/pages/index.astro` (`1.6` / Phase 1 Handoff): `npx astro check` (`11 files`, `0 errors`, `0 warnings`, `0 hints`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built`) exited `0`; `astro preview` served `/`, `/book/`, `/privacy/`, and `/404.html` with `HTTP 200`. Visual browser screenshot inspection not yet run in headless Chrome.
+- `src/components/StudioIntro.astro` (`2.1`): `npx astro check` (`12 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; merges Why Work With Us when `whyUsEvidence` is undefined.
+- `src/components/Services.astro` (`2.2`): `npx astro check` (`13 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; links `/book/?service=ad|review|unboxing`.
+- `src/components/ProductionStyles.astro` (`2.3`): `npx astro check` (`14 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; 1-col mobile / 2-col desktop comparison + AI-assisted note.
+- `src/components/Process.astro` (`2.4.1`): `npx astro check` (`15 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; `<ol>` 6-step timeline works without JS.
+- `src/components/Faq.astro` (`2.4.2`): `npx astro check` (`16 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; native `<details>`/`<summary>` works without JS.
+- `src/components/ClosingCta.astro` (`2.5.1`): `npx astro check` (`17 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; hides unconfigured WhatsApp/email links.
+- `src/components/Footer.astro` (`2.5.2`): `npx astro check` (`18 files`, `0 errors`, `0 warnings`, `0 hints`) and `npx tsc --noEmit` exited `0`; includes `/privacy/`, conditional social links, and `Back to top ↑`.
+- `src/pages/index.astro` (`2.6.1`): `npx astro check` (`18 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 481 ms`) exited `0`.
+- Cross-page link & anchor check (`2.6.2` on `astro preview --port 4325`): `/`, `/book/`, `/privacy/`, `/404.html`, `/book/?service=ad|review|unboxing` all returned `HTTP 200`; all rendered anchors (`#main-content`, `/#services`, `/#process`, `/#faq`) matched live DOM `id`s on `/`; `/#work` & unconfigured contact links cleanly omitted.
+- `/book/` & `booking.ts` (`3.1`): `npx astro check` (`19 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 487 ms`) exited `0`; `parseServiceParam` verified (`"" => choose`, `ad => ad`, `review => review`, `unboxing => unboxing`, `choose => choose`, `invalid => choose`).
 
 ## Outstanding Issues & Known Limitations
 - Studio identity, domain, WhatsApp, email, social links, and cleared media are not yet supplied (development fallbacks will be used).

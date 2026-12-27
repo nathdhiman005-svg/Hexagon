@@ -1,0 +1,110 @@
+---
+import { socialProfiles, studioMeta } from '../data/studio';
+
+const validProfiles = socialProfiles.filter(
+  (profile) => profile.platform.trim().length > 0 && profile.url.trim().length > 0
+);
+---
+
+<footer class="site-footer surface-dark">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">{studioMeta.name}</p>
+      <p class="footer-note">Product ads, hands-on reviews and unboxing films.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      {
+        validProfiles.length > 0 && (
+          <ul class="footer-links" aria-label="Social channels">
+            {validProfiles.map((profile) => (
+              <li>
+                <a
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-link"
+                >
+                  <span>{profile.platform}</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <ul class="footer-links">
+        <li>
+          <a href="/privacy/" class="footer-link">Privacy</a>
+        </li>
+        <li>
+          <a href="#" class="footer-link">Back to top ↑</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border-dark);
+    padding-block: var(--space-6);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .footer-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-1);
+  }
+
+  .footer-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-link:hover {
+    color: var(--color-accent-amber);
+  }
+</style>

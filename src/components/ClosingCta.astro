@@ -1,0 +1,107 @@
+---
+import { closingCta, contact } from '../data/studio';
+
+const whatsappHref = contact.whatsappNumber
+  ? `https://wa.me/${contact.whatsappNumber.replace(/[^\d]/g, '')}`
+  : undefined;
+const emailHref = contact.email ? `mailto:${contact.email}` : undefined;
+---
+
+<section class="closing-cta surface-dark" aria-labelledby="closing-heading">
+  <div class="container closing-inner">
+    <p class="closing-eyebrow">Next step</p>
+    <h2 id="closing-heading" class="closing-heading">{closingCta.heading}</h2>
+
+    <div class="closing-actions">
+      <a href="/book/" class="btn-primary">{closingCta.primaryActionLabel}</a>
+
+      {
+        whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            WhatsApp
+          </a>
+        )
+      }
+
+      {
+        emailHref && (
+          <a href={emailHref} class="btn-secondary">
+            {contact.email}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing-cta {
+    padding-block: var(--space-9);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .closing-inner {
+    max-width: 46rem;
+  }
+
+  .closing-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-amber);
+    margin-bottom: var(--space-2);
+  }
+
+  .closing-heading {
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-6);
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-amber-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-on-dark);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-text-muted-on-dark);
+  }
+</style>

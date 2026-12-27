@@ -1,0 +1,131 @@
+---
+import { processSteps } from '../data/studio';
+---
+
+<section id="process" class="process-section surface-ivory" aria-labelledby="process-heading">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-eyebrow">Process</p>
+      <h2 id="process-heading" class="section-title">From brief to final delivery</h2>
+    </header>
+
+    <ol class="process-list">
+      {
+        processSteps.map((step) => (
+          <li class="process-step" data-step={step.stepNumber}>
+            <span class="step-marker" aria-hidden="true" />
+            <span class="step-num">{step.stepNumber}</span>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-detail">{step.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-ivory);
+  }
+
+  .section-head {
+    max-width: 38rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .process-list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--space-5);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  /* Understated vertical progress line on mobile/tablet */
+  .process-list::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.3125rem;
+    width: 1px;
+    background-color: var(--color-border-ivory);
+  }
+
+  .process-step {
+    position: relative;
+  }
+
+  .step-marker {
+    position: absolute;
+    left: calc(-1 * var(--space-5) + 0.0625rem);
+    top: 0.35rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--color-bg-dark);
+    border-radius: 50%;
+  }
+
+  .step-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-1);
+  }
+
+  .step-title {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-1);
+  }
+
+  .step-detail {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .process-list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding-left: 0;
+      padding-top: var(--space-5);
+      gap: var(--space-4);
+    }
+
+    .process-list::before {
+      top: 0.3125rem;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: 1px;
+    }
+
+    .step-marker {
+      left: 0;
+      top: calc(-1 * var(--space-5) + 0.0625rem);
+    }
+  }
+</style>

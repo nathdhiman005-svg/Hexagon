@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { contact, services, studioMeta } from '../data/studio';
 
 const hasDirectContact = Boolean(contact.whatsappNumber || contact.email);
 const whatsappHref = contact.whatsappNumber
-  ? `https://wa.me/${contact.whatsappNumber}`
+  ? `https://wa.me/${contact.whatsappNumber.replace(/[^\d]/g, '')}`
   : undefined;
 ---
 
@@ -15,74 +16,100 @@ const whatsappHref = contact.whatsappNumber
 >
   <Header slot="header" />
 
-  <section class="page-section surface-dark">
-    <div class="container narrow">
-      <p class="eyebrow">Start a project</p>
-      <h1>Request a quote</h1>
-      <p class="lead">
-        Sales discussions and bookings happen directly in conversation. The interactive brief
-        builder is scheduled for Phase 3; in the meantime, choose a treatment below or reach us
-        directly when contact channels are configured.
-      </p>
+  <section class="book-section surface-dark" aria-labelledby="book-heading">
+    <div class="container book-container">
+      <header class="book-head">
+        <p class="eyebrow">Start a project</p>
+        <h1 id="book-heading">Request a quote</h1>
+        <p class="lead">
+          Prepare your brief locally below. Nothing is sent automatically—the studio confirms
+          availability, scope, timing and pricing directly in conversation.
+        </p>
+      </header>
 
-      <ul class="service-list" aria-label="Available video services">
-        {
-          services.map((service) => (
-            <li class="service-row">
-              <div>
-                <h2>{service.title}</h2>
-                <p>{service.description}</p>
-              </div>
-              <span class="service-tag">?service={service.bookingValue}</span>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="contact-box">
-        {
-          hasDirectContact ? (
-            <div class="contact-actions">
-              {whatsappHref && (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-primary"
-                >
-                  Open WhatsApp
-                </a>
-              )}
-              {contact.email && (
-                <a href={`mailto:${contact.email}`} class="btn-secondary">
-                  Email {contact.email}
-                </a>
-              )}
-            </div>
-          ) : (
-            <p class="muted-note">
-              Direct WhatsApp and email routes are not yet configured in this development preview.
+      <div class="book-grid">
+        <div class="book-form-slot">
+          <div class="field-group">
+            <label for="booking-service" class="field-label">
+              Service <span class="required-mark">(required)</span>
+            </label>
+            <select id="booking-service" name="service" class="field-control">
+              <option value="choose">Help me choose</option>
+              {
+                services.map((service) => (
+                  <option value={service.bookingValue}>{service.title}</option>
+                ))
+              }
+            </select>
+            <p class="field-hint">
+              Preselected from your link when provided; you can change this anytime.
             </p>
-          )
-        }
-      </div>
+          </div>
 
-      <div class="route-links">
-        <a href="/" class="text-link">← Back to home</a>
-        <a href="/privacy/" class="text-link">Privacy notice</a>
+          <div class="contact-box">
+            {
+              hasDirectContact ? (
+                <div class="contact-actions">
+                  {whatsappHref && (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-primary"
+                    >
+                      Open WhatsApp
+                    </a>
+                  )}
+                  {contact.email && (
+                    <a href={`mailto:${contact.email}`} class="btn-secondary">
+                      Email {contact.email}
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <p class="muted-note">
+                  Direct WhatsApp and email routes are not yet configured in this development
+                  preview. Full form validation and plain-text brief preview are added in Steps
+                  3.2–3.4.
+                </p>
+              )
+            }
+          </div>
+        </div>
+
+        <aside class="book-info-slot" aria-label="Booking expectations">
+          <h2 class="info-heading">What happens next</h2>
+          <ol class="info-list">
+            <li>Choose your service, style and short product brief.</li>
+            <li>Review and edit the plain-text summary before anything leaves this page.</li>
+            <li>Send it manually in WhatsApp or copy the brief to share by email.</li>
+          </ol>
+          <div class="route-links">
+            <a href="/" class="text-link">← Back to home</a>
+            <a href="/privacy/" class="text-link">Privacy notice</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
+
+  <Footer slot="footer" />
 </BaseLayout>
 
+<script>
+  import { initBookingPreselection } from '../scripts/booking';
+  initBookingPreselection();
+</script>
+
 <style>
-  .page-section {
+  .book-section {
     padding-block: var(--space-8);
-    min-height: 70vh;
+    min-height: 75vh;
   }
 
-  .narrow {
-    max-width: 46rem;
+  .book-head {
+    max-width: 44rem;
+    margin-bottom: var(--space-6);
   }
 
   .eyebrow {
@@ -97,53 +124,61 @@ const whatsappHref = contact.whatsappNumber
   h1 {
     font-size: var(--text-3xl);
     line-height: var(--leading-tight);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .lead {
     color: var(--color-text-muted-on-dark);
-    margin-bottom: var(--space-6);
+    margin-bottom: 0;
   }
 
-  .service-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-6);
+  .book-grid {
     display: grid;
-    gap: var(--space-3);
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
   }
 
-  .service-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-4);
+  .book-form-slot,
+  .book-info-slot {
+    padding: var(--space-5);
     border: 1px solid var(--color-border-dark);
     background-color: var(--color-surface-dark);
     border-radius: var(--radius-sm);
   }
 
-  .service-row h2 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-1);
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
-  .service-row p {
-    margin: 0;
+  .field-label {
     font-size: var(--text-sm);
-    color: var(--color-text-muted-on-dark);
+    font-weight: 600;
+    color: var(--color-text-on-dark);
   }
 
-  .service-tag {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+  .required-mark {
+    font-weight: 400;
     color: var(--color-accent-amber);
+    font-size: var(--text-xs);
   }
 
-  .contact-box {
-    margin-bottom: var(--space-6);
+  .field-control {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .field-hint {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: 0;
   }
 
   .contact-actions {
@@ -177,9 +212,20 @@ const whatsappHref = contact.whatsappNumber
   .muted-note {
     font-size: var(--text-sm);
     color: var(--color-text-muted-on-dark);
-    padding: var(--space-4);
-    border: 1px dashed var(--color-border-dark);
-    border-radius: var(--radius-sm);
+    margin-bottom: 0;
+  }
+
+  .info-heading {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .info-list {
+    padding-left: var(--space-5);
+    color: var(--color-text-muted-on-dark);
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .route-links {
@@ -191,5 +237,11 @@ const whatsappHref = contact.whatsappNumber
   .text-link {
     color: var(--color-text-on-dark);
     font-size: var(--text-sm);
+  }
+
+  @media (min-width: 64rem) {
+    .book-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    }
   }
 </style>

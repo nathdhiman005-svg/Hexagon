@@ -6,7 +6,7 @@ interface Props {
   includeSectionLinks?: boolean;
 }
 
-const { includeSectionLinks = false } = Astro.props;
+const { includeSectionLinks = true } = Astro.props;
 
 const hasWorkSection = workItems.length > 0 || socialProfiles.length > 0;
 const navLinks = [

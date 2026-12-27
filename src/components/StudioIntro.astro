@@ -1,0 +1,114 @@
+---
+import { studioIntro, whyUsEvidence } from '../data/studio';
+---
+
+<section class="studio-intro surface-ivory" aria-labelledby="intro-heading">
+  <div class="container intro-grid">
+    <div class="intro-copy">
+      <p class="section-eyebrow">The studio</p>
+      <h2 id="intro-heading" class="intro-heading">{studioIntro.heading}</h2>
+      <p class="intro-body">{studioIntro.body}</p>
+    </div>
+
+    {
+      whyUsEvidence && (
+        <aside class="why-us-evidence" aria-label={whyUsEvidence.heading}>
+          <p class="evidence-label">Studio evidence</p>
+          <h3 class="evidence-heading">{whyUsEvidence.heading}</h3>
+          <p class="evidence-summary">{whyUsEvidence.summary}</p>
+          {whyUsEvidence.image && (
+            <img
+              src={whyUsEvidence.image}
+              alt={whyUsEvidence.imageAlt ?? whyUsEvidence.heading}
+              loading="lazy"
+              decoding="async"
+              class="evidence-image"
+            />
+          )}
+        </aside>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .studio-intro {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-ivory);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .intro-copy {
+    max-width: 44rem;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .intro-heading {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-ivory);
+    margin-bottom: var(--space-4);
+  }
+
+  .intro-body {
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .why-us-evidence {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-ivory);
+    background-color: var(--color-surface-ivory);
+    border-radius: var(--radius-sm);
+  }
+
+  .evidence-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .evidence-heading {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-2);
+  }
+
+  .evidence-summary {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-4);
+  }
+
+  .evidence-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (min-width: 64rem) {
+    .intro-grid:has(.why-us-evidence) {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-7);
+    }
+  }
+</style>

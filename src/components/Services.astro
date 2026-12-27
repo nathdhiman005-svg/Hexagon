@@ -1,0 +1,118 @@
+---
+import { services } from '../data/studio';
+---
+
+<section id="services" class="services-section surface-ivory" aria-labelledby="services-heading">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-eyebrow">Services</p>
+      <h2 id="services-heading" class="section-title">Three ways to show your product</h2>
+    </header>
+
+    <div class="services-grid">
+      {
+        services.map((service, index) => (
+          <article class="service-card" data-service={service.bookingValue}>
+            <span class="service-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="service-title">{service.title}</h3>
+            <p class="service-desc">{service.description}</p>
+            <a href={`/book/?service=${service.bookingValue}`} class="service-cta">
+              {service.ctaLabel}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-ivory);
+  }
+
+  .section-head {
+    max-width: 38rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-ivory);
+    background-color: var(--color-surface-ivory);
+    border-radius: var(--radius-sm);
+  }
+
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-3);
+  }
+
+  .service-title {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-2);
+  }
+
+  .service-desc {
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-5);
+    flex: 1 1 auto;
+  }
+
+  .service-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .service-cta:hover {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  @media (min-width: 64rem) {
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

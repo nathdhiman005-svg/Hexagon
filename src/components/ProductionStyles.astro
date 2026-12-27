@@ -1,0 +1,135 @@
+---
+import { aiAssistanceNote, productionStyles } from '../data/studio';
+---
+
+<section class="styles-section surface-ivory" aria-labelledby="styles-heading">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-eyebrow">Production styles</p>
+      <h2 id="styles-heading" class="section-title">Presenter-led or faceless</h2>
+    </header>
+
+    <div class="styles-grid">
+      {
+        productionStyles.map((style, index) => (
+          <article class="style-card">
+            <span class="style-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="style-title">{style.title}</h3>
+            <p class="style-summary">{style.summary}</p>
+            <p class="style-best">
+              <strong>Best for:</strong> {style.bestFor}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="ai-note" aria-labelledby="ai-note-heading">
+      <p class="ai-eyebrow">Optional layer</p>
+      <h3 id="ai-note-heading" class="ai-heading">{aiAssistanceNote.heading}</h3>
+      <p class="ai-body">{aiAssistanceNote.body}</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .styles-section {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-ivory);
+  }
+
+  .section-head {
+    max-width: 38rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .styles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+
+  .style-card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-ivory);
+    background-color: var(--color-surface-ivory);
+    border-radius: var(--radius-sm);
+  }
+
+  .style-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-3);
+  }
+
+  .style-title {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-2);
+  }
+
+  .style-summary {
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-3);
+  }
+
+  .style-best {
+    font-size: var(--text-sm);
+    color: var(--color-text-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .ai-note {
+    padding: var(--space-5);
+    border-left: 3px solid var(--color-accent-amber);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .ai-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-amber);
+    margin-bottom: var(--space-1);
+  }
+
+  .ai-heading {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .ai-body {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: 0;
+    max-width: 52rem;
+  }
+
+  @media (min-width: 48rem) {
+    .styles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
