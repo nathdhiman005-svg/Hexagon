@@ -1,0 +1,70 @@
+/* Design Tokens — From Box to Close-Up
+ * Palette: Near-black #121212, warm ivory #F6F2EA, amber #FFC35A (dark text on amber).
+ * All foreground/background pairs are selected for >= 4.5:1 (WCAG AA) contrast.
+ */
+
+:root {
+  /* Palette */
+  --color-bg-dark: #121212;
+  --color-surface-dark: #1a1a1a;
+  --color-bg-ivory: #f6f2ea;
+  --color-surface-ivory: #ede7da;
+  --color-accent-amber: #ffc35a;
+  --color-accent-amber-hover: #f2b242;
+
+  /* Foreground text */
+  --color-text-on-dark: #f6f2ea;
+  --color-text-muted-on-dark: #b8b2a6;
+  --color-text-on-ivory: #121212;
+  --color-text-muted-on-ivory: #524d44;
+  --color-text-on-amber: #121212;
+
+  /* Borders & hairlines */
+  --color-border-dark: #2e2b26;
+  --color-border-ivory: #d8d0c1;
+
+  /* Semantic feedback */
+  --color-error-on-ivory: #a62121;
+  --color-error-on-dark: #ff8a8a;
+  --color-focus-dark: #ffc35a;
+  --color-focus-ivory: #121212;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px — shot numbers, technical labels */
+  --text-sm: 0.875rem;     /* 14px — metadata, helper text */
+  --text-base: 1rem;       /* 16px — body copy */
+  --text-lg: 1.125rem;     /* 18px — lead copy */
+  --text-xl: 1.375rem;     /* 22px — card titles */
+  --text-2xl: clamp(1.5rem, 2.5vw, 2rem);
+  --text-3xl: clamp(2rem, 4vw, 2.75rem);
+  --text-display: clamp(2.375rem, 5.5vw, 4rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Layout & geometry */
+  --container-max: 75rem; /* 1200px */
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  /* Motion */
+  --duration-fast: 180ms;
+  --duration-enter: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
