@@ -1,0 +1,335 @@
+---
+import { socialProfiles, workItems } from '../data/studio';
+
+const validWork = workItems.filter(
+  (item) => item.product.trim().length > 0 && item.postUrl.trim().length > 0
+);
+const validProfiles = socialProfiles.filter(
+  (profile) => profile.platform.trim().length > 0 && profile.url.trim().length > 0
+);
+
+const hasWork = validWork.length > 0;
+const hasProfilesOnly = !hasWork && validProfiles.length > 0;
+
+const gridClass =
+  validWork.length === 1
+    ? 'work-grid work-grid--featured'
+    : validWork.length === 2
+      ? 'work-grid work-grid--two'
+      : 'work-grid work-grid--gallery';
+---
+
+{
+  hasWork && (
+    <section id="work" class="selected-work surface-ivory" aria-labelledby="work-heading">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Selected work</p>
+          <h2 id="work-heading" class="section-title">
+            Watch real product films on our social channels
+          </h2>
+        </header>
+
+        <div class={gridClass}>
+          {validWork.map((item, index) => {
+            const shotNum = String(index + 1).padStart(2, '0');
+            return (
+              <article class="work-card">
+                <div class="work-media">
+                  <div class="work-fallback" aria-hidden={item.coverImage ? 'true' : undefined}>
+                    <span class="crop-tl" aria-hidden="true" />
+                    <span class="crop-br" aria-hidden="true" />
+                    <span class="fallback-shot">{shotNum}</span>
+                    <span class="fallback-service">{item.service}</span>
+                    <span class="fallback-platform">{item.platform}</span>
+                  </div>
+                  {item.coverImage && (
+                    <img
+                      src={item.coverImage}
+                      alt={item.coverAlt ?? `${item.product} — ${item.service}`}
+                      loading="lazy"
+                      decoding="async"
+                      onerror="this.style.display='none'"
+                    />
+                  )}
+                </div>
+
+                <div class="work-meta">
+                  <p class="work-tags">
+                    <span>{item.service}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{item.productionStyle}</span>
+                  </p>
+                  <h3 class="work-product">{item.product}</h3>
+                  <p class="work-platform">Platform: {item.platform}</p>
+                  <a
+                    href={item.postUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="work-link"
+                  >
+                    <span>{item.actionLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                    <span class="sr-only"> (opens in new tab)</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  hasProfilesOnly && (
+    <section id="work" class="selected-work surface-ivory" aria-labelledby="work-heading">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Selected work</p>
+          <h2 id="work-heading" class="section-title">
+            Watch our work on our social channels
+          </h2>
+          <p class="section-sub">
+            Our films live directly on our social profiles. Open a channel below to browse recent
+            product ads, reviews and unboxings.
+          </p>
+        </header>
+
+        <ul class="directory-grid" aria-label="Studio social channels">
+          {validProfiles.map((profile, index) => (
+            <li class="directory-card">
+              <span class="directory-num">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="directory-platform">{profile.platform}</h3>
+              <p class="directory-handle">{profile.handle}</p>
+              <a
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="work-link"
+              >
+                <span>Visit {profile.platform}</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .selected-work {
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border-ivory);
+  }
+
+  .section-head {
+    max-width: 40rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    color: var(--color-text-on-ivory);
+    margin-bottom: var(--space-3);
+  }
+
+  .section-sub {
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: 0;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .work-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .work-media {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-ivory);
+    background-color: var(--color-bg-dark);
+  }
+
+  .work-media img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-5);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+  }
+
+  .crop-tl,
+  .crop-br {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-color: var(--color-accent-amber);
+    border-style: solid;
+  }
+
+  .crop-tl {
+    top: var(--space-3);
+    left: var(--space-3);
+    border-width: 2px 0 0 2px;
+  }
+
+  .crop-br {
+    bottom: var(--space-3);
+    right: var(--space-3);
+    border-width: 0 2px 2px 0;
+  }
+
+  .fallback-shot {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-amber);
+    letter-spacing: 0.08em;
+  }
+
+  .fallback-service {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+  }
+
+  .fallback-platform {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-dark);
+    text-transform: uppercase;
+  }
+
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .work-product {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-1);
+  }
+
+  .work-platform {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-3);
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .work-link:hover {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .directory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .directory-card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-ivory);
+    background-color: var(--color-surface-ivory);
+    border-radius: var(--radius-sm);
+  }
+
+  .directory-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  .directory-platform {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-1);
+  }
+
+  .directory-handle {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .work-grid--two,
+    .work-grid--gallery,
+    .directory-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-grid--featured .work-card {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .work-grid--gallery,
+    .directory-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

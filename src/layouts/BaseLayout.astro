@@ -1,0 +1,48 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { studioMeta } from '../data/studio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = studioMeta.defaultTitle,
+  description = studioMeta.defaultDescription,
+  noIndex = false,
+} = Astro.props;
+
+const shouldNoIndex = noIndex || studioMeta.isDevelopmentPlaceholder || !studioMeta.domain;
+const canonicalUrl = studioMeta.domain
+  ? `https://${studioMeta.domain.replace(/^https?:\/\//, '').replace(/\/+$/, '')}${Astro.url.pathname}`
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <slot name="header" />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

@@ -1,0 +1,126 @@
+---
+import { studioMeta, socialProfiles, workItems } from '../data/studio';
+
+interface Props {
+  /** Enable Phase 2 homepage section anchors (/#services, /#process, /#faq) once implemented. */
+  includeSectionLinks?: boolean;
+}
+
+const { includeSectionLinks = false } = Astro.props;
+
+const hasWorkSection = workItems.length > 0 || socialProfiles.length > 0;
+const navLinks = [
+  ...(hasWorkSection ? [{ label: 'Work', href: '/#work' }] : []),
+  ...(includeSectionLinks
+    ? [
+        { label: 'Services', href: '/#services' },
+        { label: 'Process', href: '/#process' },
+        { label: 'FAQ', href: '/#faq' },
+      ]
+    : []),
+];
+---
+
+<header class="site-header surface-dark">
+  <div class="container header-inner">
+    <a href="/" class="brand-wordmark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>{studioMeta.wordmark}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a href={item.href} class="nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/book/" class="nav-cta">Start a project</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border-dark);
+    padding-block: var(--space-4);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+
+  .brand-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--color-accent-amber);
+    display: inline-block;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: var(--color-text-on-dark);
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .nav-cta:hover {
+    background-color: var(--color-accent-amber-hover);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { studioMeta } from '../data/studio';
+---
+
+<BaseLayout
+  title={`Page not found — ${studioMeta.name}`}
+  description="The requested page could not be found."
+  noIndex={true}
+>
+  <Header slot="header" />
+
+  <section class="page-section surface-dark">
+    <div class="container narrow">
+      <p class="eyebrow">404</p>
+      <h1>That page is not here.</h1>
+      <p class="lead">
+        The link may be outdated or mistyped. Return to the homepage or start a product video
+        enquiry.
+      </p>
+      <div class="recovery-actions">
+        <a href="/" class="btn-secondary">Home</a>
+        <a href="/book/" class="btn-primary">Start a project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-section {
+    padding-block: var(--space-8);
+    min-height: 70vh;
+  }
+
+  .narrow {
+    max-width: 40rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--color-accent-amber);
+    margin-bottom: var(--space-2);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-4);
+  }
+
+  .lead {
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: var(--space-6);
+  }
+
+  .recovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-on-dark);
+  }
+</style>

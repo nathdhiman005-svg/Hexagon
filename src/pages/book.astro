@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { contact, services, studioMeta } from '../data/studio';
+
+const hasDirectContact = Boolean(contact.whatsappNumber || contact.email);
+const whatsappHref = contact.whatsappNumber
+  ? `https://wa.me/${contact.whatsappNumber}`
+  : undefined;
+---
+
+<BaseLayout
+  title={`Start a project — ${studioMeta.name}`}
+  description="Prepare a product video enquiry for ads, hands-on reviews or unboxing."
+>
+  <Header slot="header" />
+
+  <section class="page-section surface-dark">
+    <div class="container narrow">
+      <p class="eyebrow">Start a project</p>
+      <h1>Request a quote</h1>
+      <p class="lead">
+        Sales discussions and bookings happen directly in conversation. The interactive brief
+        builder is scheduled for Phase 3; in the meantime, choose a treatment below or reach us
+        directly when contact channels are configured.
+      </p>
+
+      <ul class="service-list" aria-label="Available video services">
+        {
+          services.map((service) => (
+            <li class="service-row">
+              <div>
+                <h2>{service.title}</h2>
+                <p>{service.description}</p>
+              </div>
+              <span class="service-tag">?service={service.bookingValue}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="contact-box">
+        {
+          hasDirectContact ? (
+            <div class="contact-actions">
+              {whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  Open WhatsApp
+                </a>
+              )}
+              {contact.email && (
+                <a href={`mailto:${contact.email}`} class="btn-secondary">
+                  Email {contact.email}
+                </a>
+              )}
+            </div>
+          ) : (
+            <p class="muted-note">
+              Direct WhatsApp and email routes are not yet configured in this development preview.
+            </p>
+          )
+        }
+      </div>
+
+      <div class="route-links">
+        <a href="/" class="text-link">← Back to home</a>
+        <a href="/privacy/" class="text-link">Privacy notice</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-section {
+    padding-block: var(--space-8);
+    min-height: 70vh;
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-amber);
+    margin-bottom: var(--space-2);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-4);
+  }
+
+  .lead {
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: var(--space-6);
+  }
+
+  .service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .service-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-dark);
+    background-color: var(--color-surface-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .service-row h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-1);
+  }
+
+  .service-row p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+  }
+
+  .service-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent-amber);
+  }
+
+  .contact-box {
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-on-dark);
+  }
+
+  .muted-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted-on-dark);
+    padding: var(--space-4);
+    border: 1px dashed var(--color-border-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .route-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .text-link {
+    color: var(--color-text-on-dark);
+    font-size: var(--text-sm);
+  }
+</style>

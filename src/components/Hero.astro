@@ -1,0 +1,292 @@
+---
+import { heroContent, socialProfiles, workItems } from '../data/studio';
+
+interface Props {
+  /** Enable /#services fallback anchor once Phase 2 Services section is assembled. */
+  includeServicesAnchor?: boolean;
+}
+
+const { includeServicesAnchor = false } = Astro.props;
+
+const hasWork = workItems.length > 0 || socialProfiles.length > 0;
+const primaryHref = hasWork ? '/#work' : includeServicesAnchor ? '/#services' : undefined;
+const primaryLabel = hasWork
+  ? heroContent.primaryCtaLabel
+  : heroContent.fallbackPrimaryCtaLabel;
+---
+
+<section class="hero surface-dark" aria-labelledby="hero-headline">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-label">{heroContent.label}</p>
+      <h1 id="hero-headline" class="hero-headline">{heroContent.headline}</h1>
+      <p class="hero-supporting">{heroContent.supportingLine}</p>
+
+      <div class="hero-actions">
+        {
+          primaryHref && (
+            <a href={primaryHref} class="btn-primary">
+              {primaryLabel}
+            </a>
+          )
+        }
+        <a href="/book/" class={primaryHref ? 'btn-secondary' : 'btn-primary'}>
+          {heroContent.secondaryCtaLabel}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Abstract studio folding carton illustration with crop marks and three numbered frames">
+      <div class="carton-stage">
+        <span class="crop-mark crop-tl" aria-hidden="true"></span>
+        <span class="crop-mark crop-tr" aria-hidden="true"></span>
+        <span class="crop-mark crop-bl" aria-hidden="true"></span>
+        <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+        <svg
+          class="carton-svg"
+          viewBox="0 0 640 440"
+          role="img"
+          aria-label="Abstract folding carton on a warm surface under hard diagonal studio light"
+        >
+          <defs>
+            <linearGradient id="warmSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a241d" />
+              <stop offset="55%" stop-color="#1b1814" />
+              <stop offset="100%" stop-color="#121212" />
+            </linearGradient>
+            <linearGradient id="amberRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffc35a" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#ffc35a" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+
+          <!-- Warm studio tabletop -->
+          <rect width="640" height="440" fill="url(#warmSurface)" />
+          <polygon points="0,310 640,255 640,440 0,440" fill="#221d17" />
+
+          <!-- Hard diagonal shadow cast by carton -->
+          <polygon points="210,335 450,300 610,415 305,440" fill="#0b0a09" opacity="0.88" />
+
+          <!-- Folding carton: right/shadowed face -->
+          <polygon points="340,125 450,165 450,300 340,340" fill="#cfc6b5" />
+          <!-- Folding carton: left/lit ivory face -->
+          <polygon points="210,165 340,125 340,340 210,335" fill="#f6f2ea" />
+          <!-- Partly open top flap -->
+          <polygon points="210,165 340,125 395,78 265,112" fill="#efe9dc" />
+          <polygon points="340,125 450,165 492,118 388,82" fill="#dfd7c6" />
+
+          <!-- Warm amber rim light along carton edge -->
+          <polyline
+            points="210,165 340,125 395,78"
+            fill="none"
+            stroke="url(#amberRim)"
+            stroke-width="3"
+          />
+          <line x1="340" y1="125" x2="340" y2="340" stroke="#b8ae9c" stroke-width="1.5" />
+        </svg>
+
+        <ol class="frame-strip" aria-label="Three numbered studio frames">
+          <li class="frame-chip">
+            <span class="frame-num">01</span>
+            <span class="frame-name">BOX EDGE</span>
+          </li>
+          <li class="frame-chip">
+            <span class="frame-num">02</span>
+            <span class="frame-name">UNBOXING</span>
+          </li>
+          <li class="frame-chip">
+            <span class="frame-num">03</span>
+            <span class="frame-name">CLOSE-UP</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 36rem;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent-amber);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-headline {
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    color: var(--color-text-on-dark);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-supporting {
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted-on-dark);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-amber);
+    color: var(--color-text-on-amber);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-amber-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-on-dark);
+    background-color: transparent;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-text-muted-on-dark);
+  }
+
+  .hero-visual {
+    position: relative;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-dark);
+    padding: var(--space-3);
+  }
+
+  .carton-stage {
+    position: relative;
+    padding: var(--space-3);
+  }
+
+  .carton-svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .crop-mark {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-color: var(--color-accent-amber);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .crop-tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .crop-tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .crop-bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .crop-br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  .frame-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+  }
+
+  .frame-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-dark);
+    background-color: var(--color-bg-dark);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .frame-num {
+    color: var(--color-accent-amber);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .frame-name {
+    color: var(--color-text-muted-on-dark);
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 30rem) {
+    .frame-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+
+    .carton-svg {
+      aspect-ratio: 16 / 11;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { contact, privacyInfo, studioMeta } from '../data/studio';
+---
+
+<BaseLayout
+  title={`Privacy — ${studioMeta.name}`}
+  description="How contact information is handled on this static studio website."
+>
+  <Header slot="header" />
+
+  <section class="page-section surface-ivory">
+    <div class="container narrow">
+      <p class="eyebrow">Privacy</p>
+      <h1>{privacyInfo.heading}</h1>
+      <p class="lead">{privacyInfo.intro}</p>
+
+      <h2>What leaves this website</h2>
+      <p>
+        Nothing is sent automatically. When you choose to open WhatsApp or send an email, only the
+        message you review and choose to send leaves your device.
+      </p>
+
+      <h2>Configured contact channels</h2>
+      <ul>
+        {contact.whatsappNumber && <li>WhatsApp business chat (opened only on your click)</li>}
+        {contact.email && <li>Email: {contact.email}</li>}
+        {
+          !contact.whatsappNumber && !contact.email && (
+            <li>Direct studio contact channels are not yet configured in this preview build.</li>
+          )
+        }
+      </ul>
+
+      <div class="route-links">
+        <a href="/" class="text-link">← Back to home</a>
+        <a href="/book/" class="text-link">Start a project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-section {
+    padding-block: var(--space-8);
+    min-height: 70vh;
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-2);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-4);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted-on-ivory);
+    margin-bottom: var(--space-5);
+  }
+
+  ul {
+    padding-left: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .route-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .text-link {
+    color: var(--color-text-on-ivory);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>
