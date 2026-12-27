@@ -1,10 +1,10 @@
 # Project State & Model Handoff
 
-- **Last updated:** 2026-12-27 · Step 4.4 / Phase 4 Complete (Gemini Hydrogen)
-- **Current development phase:** Phase 4 Complete · Ready for Phase 5 (`5.1`)
-- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`–`3.5.2`, `4.1.1`–`4.4`
-- **Pending steps:** `5.1`–`5.5` (5 remaining)
-- **Next authorised task:** Awaiting user permission for Step `5.1` (Run TypeScript, Astro diagnostics, build & preview checks)
+- **Last updated:** 2026-12-27 · Step 5.5 / Phase 5 Complete (Gemini Hydrogen)
+- **Current development phase:** All Phases Complete (0–5 · 43/43 steps) · Ready for Launch-Blocker Inputs & Separate Deployment Instruction
+- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`–`3.5.2`, `4.1.1`–`4.4`, `5.1`–`5.5`
+- **Pending steps:** None (`0` remaining)
+- **Next authorised task:** Awaiting studio launch inputs (`src/data/studio.ts`, `src/data/assets.ts`) and separate deployment instruction
 
 ## Modified / Created Files
 - `package.json`, `package-lock.json`
@@ -36,6 +36,7 @@
 - `src/pages/privacy.astro` (finalized privacy copy + `Footer`)
 - `src/data/assets.ts` (`AssetLicenseRecord`, `HeroMediaConfig`, `assetLicenseManifest`)
 - `src/scripts/motion.ts` (`initMotion`, `shouldAutoplayHeroVideo`, `initHeroMediaControls`)
+- `public/favicon.svg` & `src/layouts/BaseLayout.astro` (fixed `/favicon.ico` 404)
 - `.gitignore` (repo initialized on `main`)
 - `PROJECT_STATE.md`
 
@@ -84,6 +85,20 @@
 - Progressive motion (`4.2`): `src/scripts/motion.ts` wired into `index.astro`; `npx astro check` (`23 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`520 ms`) exited `0`; zero external animation libraries added.
 - Reduced-motion & data-saver (`4.3`): `shouldAutoplayHeroVideo` & `initHeroMediaControls` added; `npx astro check` (`23 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`535 ms`) exited `0`; `shouldAutoplayHeroVideo` verified (`normal: true`, `reduced: false`, `saveData: false`, `both: false`).
 - Degraded & fallback states (`4.4`): `dist/` HTML inspection confirmed `HOME_HAS_CARTON_SVG=true`, `HOME_OMITS_EMPTY_WORK=true`, `HOME_HAS_DETAILS_FAQ=true`, `BOOK_NO_GET_ACTION=true`, `BOOK_HAS_NOSCRIPT=true`. Live browser QA across 360–1440 px scheduled in `5.3`.
+- Build & preview verification (`5.1`): `npx astro check` (`23 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) in 554 ms`) exited `0`; `astro preview --port 4328` returned `HTTP 200` for `/`, `/book/`, `/privacy/`, `/404.html`, and all 4 `/_astro/*` CSS/JS assets.
+- SEO, security & hygiene audit (`5.2`): `dist/` has unique titles/descriptions, OG tags, `noindex, nofollow`, `referrer: strict-origin-when-cross-origin`, `0` source maps, `0` secrets/test numbers; `STUDIO // DEV` / `(Dev)` placeholder markers present until studio name confirmed; `npm audit --omit=dev` reported 9 advisories in `astro@5.18.2` (major upgrade to `astro@7.5.3` available).
+- Responsive & a11y QA (`5.3` in live Chrome): zero horizontal overflow at `360, 390, 768, 1024, 1440 px`; keyboard Tab, Skip-link, FAQ Enter/Space toggle, and `:focus-visible` outlines passed; `/book/?service=unboxing` (`Faceless`, `Matte Bottle`, manual-edit guard, `Copy brief`, clean URL), `/privacy/`, and `/404.html` passed. Added `public/favicon.svg` to resolve `/favicon.ico` 404 and rebuilt (`521 ms`). **Untested browsers:** Firefox, Safari.
+- Mobile performance (`5.4` on `astro preview --port 4331`, `390×844`, `deviceScaleFactor: 2`, `isMobile: true`, `1x` CPU, unthrottled local network, State 7 fallback): **LCP `73 ms` (`0.073 s`)**, **CLS `0.00`**, `0` console errors, `4/4` requests `200 OK` (`/` `21.2 KB`, CSS `25.8 KB` total, `favicon.svg` `342 B`). Real-world 3G/4G traffic and future cleared media must be re-measured after launch.
 
 ## Outstanding Issues & Known Limitations
-- Studio identity, domain, WhatsApp, email, social links, and cleared media are not yet supplied (development fallbacks will be used).
+- **Launch blockers (before go-live):**
+  1. Confirm `studioMeta.name`, `studioMeta.wordmark`, `studioMeta.domain`, and set `isDevelopmentPlaceholder: false` in `src/data/studio.ts` (removes `noindex`, enables canonical URLs).
+  2. Supply at least one verified contact route (`contact.whatsappNumber` in E.164 digits and/or `contact.email`).
+  3. Supply at least one real work destination (`socialProfiles` and/or 3–6 `workItems` with cleared covers).
+  4. Review and confirm final service/process/FAQ/privacy wording.
+- **Optional before go-live:**
+  - Replace State 7 CSS/SVG carton hero with cleared local `16:9` desktop / `4:5` mobile stills & optional muted `≤3 MB` MP4 in `src/data/assets.ts` (recording clearance in `assetLicenseManifest`).
+  - Decide whether to upgrade `astro@5.18.2` → `astro@7.5.3` to clear the 9 build-toolchain advisories reported by `npm audit --omit=dev`.
+- **Hosting & verification notes at deployment:**
+  - Configure TLS/HTTPS redirect, CSP (`default-src 'self'`), `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options: nosniff`, and HTTP `404` status mapping to `404.html` on the chosen static host.
+  - Manually verify in **Firefox** and **Safari**, and re-measure LCP/CLS on real mobile networks after adding any cleared media.
