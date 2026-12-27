@@ -84,6 +84,11 @@ import { processSteps } from '../data/studio';
     height: 0.5rem;
     background-color: var(--color-bg-dark);
     border-radius: 50%;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .process-step[data-active='true'] .step-marker {
+    background-color: var(--color-accent-amber);
   }
 
   .step-num {

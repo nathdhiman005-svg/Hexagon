@@ -47,6 +47,9 @@ const gridClass =
                     <img
                       src={item.coverImage}
                       alt={item.coverAlt ?? `${item.product} — ${item.service}`}
+                      width="540"
+                      height="960"
+                      sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw"
                       loading="lazy"
                       decoding="async"
                       onerror="this.style.display='none'"
@@ -182,6 +185,24 @@ const gridClass =
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--duration-enter) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover .work-media img {
+      transform: scale(1.03);
+    }
+  }
+
+  :global(html[data-motion-ready='true']) .work-card {
+    transition:
+      opacity var(--duration-enter) var(--ease-out) var(--stagger, 0ms),
+      transform var(--duration-enter) var(--ease-out) var(--stagger, 0ms);
+  }
+
+  :global(html[data-motion-ready='true']) .work-card:not([data-in-view='true']) {
+    opacity: 0.92;
+    transform: translateY(0.5rem);
   }
 
   .work-fallback {

@@ -1,10 +1,10 @@
 # Project State & Model Handoff
 
-- **Last updated:** 2026-12-27 · Step 3.5.2 / Phase 3 Complete (Gemini Hydrogen)
-- **Current development phase:** Phase 3 Complete · Ready for Phase 4 (`4.1.1`)
-- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`–`3.5.2`
-- **Pending steps:** `4.1.1`–`5.5` (10 remaining)
-- **Next authorised task:** Awaiting user permission for Step `4.1.1` (Create asset-license manifest & optimize cleared local media)
+- **Last updated:** 2026-12-27 · Step 4.4 / Phase 4 Complete (Gemini Hydrogen)
+- **Current development phase:** Phase 4 Complete · Ready for Phase 5 (`5.1`)
+- **Completed steps:** `0.1`–`0.4`, `1.1`–`1.6`, `2.1`–`2.6.2`, `3.1`–`3.5.2`, `4.1.1`–`4.4`
+- **Pending steps:** `5.1`–`5.5` (5 remaining)
+- **Next authorised task:** Awaiting user permission for Step `5.1` (Run TypeScript, Astro diagnostics, build & preview checks)
 
 ## Modified / Created Files
 - `package.json`, `package-lock.json`
@@ -34,6 +34,8 @@
 - `src/components/MessagePreview.astro`
 - `src/scripts/booking.ts` (`parseServiceParam`, `validateBookingInput`, `formatBookingMessage`, `initMessagePreview`, `buildWhatsAppUrl`, `initWhatsAppHandoff`, `copyBriefText`, `initCopyAndEmailFallback`)
 - `src/pages/privacy.astro` (finalized privacy copy + `Footer`)
+- `src/data/assets.ts` (`AssetLicenseRecord`, `HeroMediaConfig`, `assetLicenseManifest`)
+- `src/scripts/motion.ts` (`initMotion`, `shouldAutoplayHeroVideo`, `initHeroMediaControls`)
 - `.gitignore` (repo initialized on `main`)
 - `PROJECT_STATE.md`
 
@@ -77,6 +79,11 @@
 - Copy & Email fallback (`3.4.2`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 512 ms`) exited `0`; `copyBriefText` verified `'copied'` and `'manual'` (`focus`/`select`/`setSelectionRange`).
 - Finalize `/privacy/` (`3.5.1`): `npx astro check` (`21 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 530 ms`) exited `0`.
 - Booking QA (`3.5.2`): Node edge-case suite passed cases `1–10`, `12`, `14–16`; `astro preview --port 4326` returned `HTTP 200` for `/book/`, `/book/?service=ad|review|unboxing|choose|invalid`, and `/privacy/`; `dist/book/index.html` confirmed `HAS_MAILTO=False`, `HAS_WAME=False`, `HAS_COPY=True`, `HAS_SYNC_NOTICE=True`. Live browser DOM interaction QA deferred to `5.3`.
+- Asset manifest (`4.1.1`): `src/data/assets.ts` created (`heroMedia` undefined for State 7 fallback, `assetLicenseManifest` empty); `npx astro check` (`22 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`4 page(s) built in 509 ms`) exited `0`; `src/assets/` and `public/` clean.
+- Responsive media & fallbacks (`4.1.2`): `Hero.astro` and `SelectedWork.astro` updated with `aspect-ratio` locks, `fetchpriority="high"` / `loading="lazy"`, and State 8 `onerror` graphic fallbacks; `npx astro check`, `npx tsc --noEmit`, and `npm run build` (`508 ms`) exited `0`.
+- Progressive motion (`4.2`): `src/scripts/motion.ts` wired into `index.astro`; `npx astro check` (`23 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`520 ms`) exited `0`; zero external animation libraries added.
+- Reduced-motion & data-saver (`4.3`): `shouldAutoplayHeroVideo` & `initHeroMediaControls` added; `npx astro check` (`23 files`, `0 errors`), `npx tsc --noEmit`, and `npm run build` (`535 ms`) exited `0`; `shouldAutoplayHeroVideo` verified (`normal: true`, `reduced: false`, `saveData: false`, `both: false`).
+- Degraded & fallback states (`4.4`): `dist/` HTML inspection confirmed `HOME_HAS_CARTON_SVG=true`, `HOME_OMITS_EMPTY_WORK=true`, `HOME_HAS_DETAILS_FAQ=true`, `BOOK_NO_GET_ACTION=true`, `BOOK_HAS_NOSCRIPT=true`. Live browser QA across 360–1440 px scheduled in `5.3`.
 
 ## Outstanding Issues & Known Limitations
 - Studio identity, domain, WhatsApp, email, social links, and cleared media are not yet supplied (development fallbacks will be used).

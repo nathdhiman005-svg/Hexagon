@@ -24,3 +24,9 @@ import Footer from '../components/Footer.astro';
   <ClosingCta />
   <Footer slot="footer" />
 </BaseLayout>
+
+<script>
+  import { initHeroMediaControls, initMotion } from '../scripts/motion';
+  initMotion();
+  initHeroMediaControls();
+</script>
